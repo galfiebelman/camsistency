@@ -1,5 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Camsistency</title></head>
-<body><h1>Camsistency: Consistent Multi-Trajectory Video Re-Rendering via Training-Free Attention Routing</h1></body>
+<head>
+    <link href='https://fonts.googleapis.com/css?family=Noto Sans' rel='stylesheet'>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="We present a training-free, plug-and-play method that makes a frozen camera-controlled video model generate consistent views along multiple camera trajectories.">
+
+    <meta property="og:site_name" content="Camsistency" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Camsistency: Consistent Multi-Trajectory Video Re-Rendering via Training-Free Attention Routing" />
+    <meta property="og:description" content="We present a training-free, plug-and-play method that makes a frozen camera-controlled video model generate consistent views along multiple camera trajectories." />
+    <meta property="og:url" content="https://galfiebelman.github.io/camsistency/" />
+    <meta property="og:image" content="https://galfiebelman.github.io/camsistency/webpage_assets/social_card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Camsistency: Consistent Multi-Trajectory Video Re-Rendering via Training-Free Attention Routing" />
+    <meta name="twitter:description" content="We present a training-free, plug-and-play method that makes a frozen camera-controlled video model generate consistent views along multiple camera trajectories." />
+    <meta name="twitter:image" content="https://galfiebelman.github.io/camsistency/webpage_assets/social_card.png" />
+
+    <title>Camsistency: Consistent Multi-Trajectory Video Re-Rendering via Training-Free Attention Routing</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link href="style.css" rel="stylesheet" type="text/css">
+    <script src="webpage_assets/examples.js"></script>
+    <script src="script.js"></script>
+</head>
+<body>
+<div class="page-container">
+    <!-- title -->
+    <h1 class="ourh1" align="center">Camsistency</h1>
+    <h2 class="ourh2" align="center">Consistent Multi-Trajectory Video Re-Rendering</h2>
+    <h3 class="ourh3" align="center">via Training-Free Attention Routing</h3>
+
+    <!-- authors and affiliations -->
+    <section class="authors_block">
+        <div class="authors" align="center">
+            <span class="author-block"><a href="https://galfiebelman.github.io/" target="_blank">Gal Fiebelman</a><sup>1,2</sup>,</span>
+            <span class="author-block"><a href="https://il.linkedin.com/in/ishay-beery-a445b771" target="_blank">Ishay Be'ery</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://scholar.google.com/citations?user=uOzy7KgAAAAJ&amp;hl=en" target="_blank">Ianir Ideses</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://sagiebenaim.github.io/" target="_blank">Sagie Benaim</a><sup>1,2</sup></span>
+        </div>
+        <div class="affiliations" align="center">
+            <span class="author-block2"><sup>1</sup>Amazon Prime Video, </span>
+            <span class="author-block2"><sup>2</sup>The Hebrew University of Jerusalem</span>
+        </div>
+    </section>
+
+    <!-- link buttons: arXiv and Code go live later -->
+    <div class="column has-text-centered">
+        <div class="publication-links" align="center">
+          <span class="link-block">
+            <button class="button soon" disabled>
+                <span class="icon"><i class="ai ai-arxiv"></i></span>
+                <span>arXiv (Coming Soon)</span>
+            </button>
+          </span>
+          <span class="link-block">
+            <button class="button soon" disabled>
+                <span class="icon"><i class="fa fa-github"></i></span>
+                <span>Code (Coming Soon)</span>
+            </button>
+          </span>
+        </div>
+    </div>
+
+    <!-- hero demo video (placeholder) -->
+    <div style="display: flex; justify-content: center; margin: 15px auto; max-width: 900px;">
+        <video class="on-screen" loop muted playsinline controls preload="metadata" poster="webpage_assets/demo_poster.jpg"
+               style="width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <source src="webpage_assets/demo.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- TL;DR -->
+    <section class="tldr-section" width="100%">
+        <div class="intro-container has-text-justified">
+            <div class="intro-paragraph">
+                <p>
+                    <br>
+                    <span class="intro-paragraph_bold">TL;DR We present a training-free, plug-and-play method that makes a
+                    frozen camera-controlled video model generate consistent views along multiple camera trajectories. It
+                    uses the model's attention to detect the unobserved regions of each new view and route them to a
+                    previously generated view.</span><br><br>
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- abstract -->
+    <section class="abstract-section" width="100%">
+        <div class="abstract-container has-text-justified">
+            <hr>
+            <h2 align="center">Abstract</h2><br>
+            <p class="has-text-justified">
+                Camera-controlled video diffusion models re-render a monocular video of a dynamic scene along a novel
+                camera trajectory. Along multiple trajectories, however, they generate each view independently, and the
+                views are inconsistent in the <i>unobserved</i> regions, those not visible in the input video. Existing
+                approaches either train on scarce multi-view video data or warp the views with error-prone depth. We
+                present Camsistency, a training-free framework that adds no geometry estimation to the backbone, and
+                instead uses the geometric correspondences implicit in its attention. Our key insight is that the attention
+                of a frozen camera-controlled model already separates unobserved from observed content, and locates the
+                corresponding content in a previously generated view. Building on this, a grounding gate detects the
+                unobserved tokens of each new view, and cross-view attention routing aligns only their content with a
+                previously generated view, keeping the observed regions faithful to the input video. Across three
+                backbones from two model families, Camsistency increases the ratio of matched pixels between views in
+                unobserved regions by up to 2.8&times;, outperforms methods that enforce consistency through explicit
+                geometry, and improves the held-out PSNR of 4D reconstruction in these regions by up to 4.2 dB.
+            </p>
+        </div>
+    </section>
+    </br>
+
+    <!-- results: two views -->
+    <section class="results-section" width="100%">
+        <div class="results-container">
+            <hr>
+            <h2 align="center">Two-View Results</h2>
+            <p class="interactive_bold section-sub">Select a scene. The boxes mark a region that the input video does not
+            show. Without Camsistency, View 2 generates different content there than View 1. With
+            <span class="legend-g">Camsistency</span>, the two views match.</p>
+            <div class="scene-row" id="two-scenes"></div>
+            <div class="cmp" id="two-player">
+                <div class="cmp-labels">
+                    <div>Input<br>&nbsp;</div>
+                    <div class="donor">View 1<br>(donor)</div>
+                    <div class="base">View 2<br><span id="two-model-name"></span></div>
+                    <div class="ours">View 2<br>+ Camsistency (Ours)</div>
+                </div>
+                <div class="zb-frame"></div>
+                <div class="zb-zooms"></div>
+            </div>
+        </div>
+    </section>
+    </br>
+
+    <!-- results: four views -->
+    <section class="results-section" width="100%">
+        <div class="results-container">
+            <hr>
+            <h2 align="center">Four-View Results</h2>
+            <p class="interactive_bold section-sub">Select a scene, and switch between the backbone and Camsistency with the
+            labels above the views. The boxes mark a region that the input video does not show. With
+            <span class="legend-g">Camsistency</span>, all four views show the same content there.</p>
+            <div class="scene-row" id="four-scenes"></div>
+            <div class="cmp alt" id="four-player">
+                <div class="cmp-input">
+                    <div class="cmp-labels"><div>Input</div></div>
+                    <div class="zb-frame in-frame"></div>
+                </div>
+                <div class="switch">
+                    <button type="button" class="sw base"></button>
+                    <button type="button" class="sw ours">+ Camsistency (Ours)</button>
+                </div>
+                <div class="cmp-labels"><div>View 1</div><div>View 2</div><div>View 3</div><div>View 4</div></div>
+                <div class="zb-frame"></div>
+                <div class="zb-zooms"></div>
+            </div>
+        </div>
+    </section>
+    </br>
+
+    <!-- method -->
+    <section class="method-section" width="100%">
+        <div class="abstract-container">
+            <hr>
+            <h2 align="center">How does it work?</h2>
+            <br>
+            <div class="im_container has-text-justified" width="90%" align="center">
+                <img align="center" src="./webpage_assets/overview.png" alt="Overview of Camsistency" width="100%">
+            </div>
+            <div class="method-text has-text-justified">
+                <br>
+                    </br>
+
+                <p>🔍 We detect the unobserved regions of each new view, those not visible in the input video. The
+                attention of a frozen camera-controlled model already separates them from the observed content, and our
+                grounding gate marks them with a per-frame threshold.</p>
+                <p>🔀 We align only these regions with a previously generated view. Our cross-view attention routing
+                makes their tokens attend to that view, while the observed regions stay faithful to the input video.</p>
+                <p>🧩 Training-free and plug-and-play. Camsistency works with frozen camera-controlled video models, such
+                as ReCamMaster, Vista4D and AnyView, and adds no geometry estimation to the backbone.</p>
+                <p>📋 See our paper for details on how Camsistency turns a frozen model's own attention into consistent
+                views.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+</body>
 </html>
